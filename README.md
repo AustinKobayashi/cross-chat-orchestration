@@ -18,4 +18,15 @@ See the [coordination skill](plugins/team-inbox/skills/persistent-team/SKILL.md)
 
 The local package includes an advisory orchestrator reminder on prompt submission. The user must review and trust its hook before it runs. See [reminder setup and limits](plugins/team-inbox/skills/persistent-team/SKILL.md#orchestrator-reminder).
 
+## Claude desktop app
+
+The `claude-team` plugin runs a Claude desktop session as the orchestrator of specialist sessions, which show up in the sidebar and run parallel workers in their own worktrees. It needs no build. Use a model stronger than Sonnet for the orchestrator chat and keep its context small.
+
+```sh
+claude plugin marketplace add AustinKobayashi/cross-chat-orchestration
+claude plugin install claude-team@cross-chat-orchestration
+```
+
+Open a new session in your project and ask "Set up a team for this project".
+
 Fork the repository and open a pull request to contribute. AustinKobayashi's approval is required before merging.

@@ -1,0 +1,9 @@
+{
+  "name": "claude-team",
+  "version": "0.1.0",
+  "description": "Run a desktop session as the orchestrator of specialist sessions that use parallel worktree workers.",
+  "author": {
+    "name": "AustinKobayashi",
+    "url": "https://github.com/AustinKobayashi"
+  }
+}

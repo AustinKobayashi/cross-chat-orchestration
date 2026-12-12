@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cross-chat-orchestration",
+  "owner": {
+    "name": "AustinKobayashi",
+    "url": "https://github.com/AustinKobayashi"
+  },
+  "description": "A marketplace offering the claude-team plugin, which runs a Claude desktop session as the orchestrator of specialist sessions.",
+  "plugins": [
+    {
+      "name": "claude-team",
+      "description": "Run a desktop session as the orchestrator of specialist sessions that use parallel worktree workers.",
+      "source": "./plugins/claude-team"
+    }
+  ]
+}
