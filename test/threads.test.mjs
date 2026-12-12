@@ -151,7 +151,7 @@ test('request migration preserves populated legacy records and every saved-answe
   const migrated = new Store(path)
   try {
     for (const table of tables) {
-      const expected = before[table].map(row => table === 'requests' ? { ...row, work_request_number: null } : ['tasks', 'work_requests'].includes(table) ? { ...row, next_actor: null, next_action: null } : row)
+      const expected = before[table].map(row => table === 'requests' ? { ...row, work_request_number: null } : ['tasks', 'work_requests'].includes(table) ? { ...row, next_actor: null, next_action: null, ...(table === 'work_requests' ? { pr_required: null } : {}) } : row)
       assert.deepEqual(migrated.all(`SELECT * FROM ${table}`).map(row => ({ ...row })), expected)
     }
     assert.deepEqual(migrated.all('PRAGMA foreign_key_check'), [])
